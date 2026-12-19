@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="qa-token" content="__QA_TOKEN__"><title>Anvil | QA Workspace</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="logo">Q</span><div><strong>QA Workspace</strong><small>ANVIL · LOCAL TEST MANAGEMENT</small></div></div><span class="live" id="live">连接本地工作区</span></header>
+<div class="layout"><aside><div class="project-box"><strong id="project-name">项目</strong><small id="project-id"></small><select id="project-select" aria-label="切换项目"></select><button id="open-project">打开项目</button></div><div class="aside-head"><h2>需求</h2><button id="new-req">＋ 新需求</button></div><select id="requirement-select" aria-label="切换需求"></select><div class="aside-head"><h2>测试周期</h2><button id="new" class="accent">＋ 新周期</button></div><nav id="cycles"></nav><div class="note">项目数据物理隔离，选中需求仅显示该需求的进度、执行与报告。同项目可复用用例及脚本。</div></aside>
+<main>
+<section class="panel live-panel"><div class="live-head"><div><h2>实时工作进度</h2><p id="current-work">等待 Agent 启动测试</p></div><span id="feed-mode">连接中</span></div><div id="live-feed"></div></section>
+<section id="empty"><h1>开始一个测试周期</h1><p>从需求创建周期，关联已有用例，或让 Agent 生成覆盖验收标准的新用例。</p></section>
+<section id="workspace" hidden>
+<div class="hero"><div><p class="eyebrow" id="cid"></p><h1 id="title"></h1><p id="meta"></p></div><div class="toolbar"><button id="fast" class="accent">⚡ 快速回归</button><button id="full">完整回归</button><button id="failed">重跑失败</button><button id="report">导出报告</button><button id="close">归档周期</button></div></div>
+<details class="requirement"><summary>需求与验收标准</summary><pre id="requirement"></pre></details>
+<div class="metrics" id="metrics"></div><div class="progress"><div id="progress"></div></div><div id="automation-summary" class="automation-summary"></div>
+<div class="tabs"><button class="selected" data-tab="entries">用例执行</button><button data-tab="plan">测试计划与覆盖</button><button data-tab="defects">缺陷</button><button data-tab="jobs">任务与报告</button><button data-tab="assets">脚本资产</button><button data-tab="history">运行历史</button></div>
+<section id="entries" class="panel"><div class="filters"><input id="search" placeholder="搜索用例、模块或验收标准"><select id="filter"><option value="">全部状态</option></select><button id="selected">运行选中</button><button id="include" class="accent">关联用例</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="select-all" aria-label="选择当前列表全部"></th><th>用例 / 标题</th><th>优先级</th><th>模块</th><th>状态</th><th>脚本</th><th>尝试</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="plan" class="panel" hidden><div id="planRows"></div></section><section id="defects" class="panel" hidden><div id="defectRows"></div></section>
+<section id="jobs" class="panel" hidden><div id="batchRows"></div><div id="jobRows"></div></section><section id="assets" class="panel" hidden><div id="assetRows"></div></section><section id="history" class="panel" hidden><div id="historyRows"></div></section>
+</section></main></div>
+<dialog id="dialog"><form id="form"><div class="modal-head"><h2 id="dialogTitle"></h2><button type="button" id="cancel" aria-label="关闭">×</button></div><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="modal-actions"><button type="button" id="cancel2">取消</button><button class="accent" id="save" type="submit">保存</button></div></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "objective": "Verify shopping cart subtotal and input validation",
+  "scope": "Cart quantity updates and validation in a disposable test account",
+  "out_of_scope": ["Payment and fulfillment are not part of this change"],
+  "build": "REPLACE_WITH_ACTUAL_COMMIT_OR_BUILD_ID",
+  "strategy": "Use existing unit/contract coverage plus UI regression; isolate test data and review risk before execution.",
+  "test_data": "Synthetic product at 26.50, disposable cart, test account",
+  "environment_notes": "Local or isolated staging; verify service, account and fixtures before execution.",
+  "criteria": [
+    {"id":"AC-01","description":"Two units of a 26.50 item display subtotal 53.00","required":true,"impact":5,"likelihood":3,"risk_reason":"Incorrect price impacts checkout."},
+    {"id":"AC-02","description":"Invalid zero quantity is rejected and existing valid quantity remains unchanged","required":true,"impact":3,"likelihood":3,"risk_reason":"Invalid cart state risks failed checkout."}
+  ],
+  "entry_checks":[
+    {"name":"Actual test build and URL available","ready":false,"evidence":"Pending real environment readiness check"},
+    {"name":"Test account/data available","ready":false,"evidence":"Pending safe fixture setup"}
+  ],
+  "dimensions":{
+    "positive":{"disposition":"covered","cases":["TC-CART-001"],"reason":"Normal subtotal calculation"},
+    "negative":{"disposition":"covered","cases":["TC-CART-002"],"reason":"Invalid quantity"},
+    "boundary":{"disposition":"covered","cases":["TC-CART-002"],"reason":"Lower invalid boundary; assess upper/valid boundaries if specified"},
+    "state":{"disposition":"covered","cases":["TC-CART-002"],"reason":"Existing cart state retained"},
+    "permissions":{"disposition":"deferred","cases":[],"reason":"Account isolation not covered by sample; review real scope before release"},
+    "recovery":{"disposition":"deferred","cases":[],"reason":"Error/retry behavior must be assessed from actual requirements"},
+    "nonfunctional":{"disposition":"not_applicable","cases":[],"reason":"Example covers functional criteria only; reassess actual change risk"}
+  }
+}

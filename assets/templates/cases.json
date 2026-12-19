@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TC-CART-001",
+    "title": "Cart shows correct subtotal",
+    "module": "cart",
+    "priority": "P0",
+    "requirements": ["AC-01"],
+    "preconditions": ["Local test environment", "Empty test cart", "Product A costs 26.50"],
+    "steps": [
+      {"action": "Add two units of Product A to the cart.", "expected": "Cart quantity is 2."},
+      {"action": "Read the displayed subtotal.", "expected": "Subtotal is 53.00 in the expected currency."}
+    ],
+    "tags": ["ui", "smoke", "regression"],
+    "script": null
+  },
+  {
+    "id": "TC-CART-002",
+    "title": "Reject quantity below one",
+    "module": "cart",
+    "priority": "P1",
+    "requirements": ["AC-02"],
+    "preconditions": ["Local test environment", "Product A in cart"],
+    "steps": [{"action": "Attempt to set cart quantity to zero using the editor.", "expected": "Quantity validation is shown and the existing item remains unchanged."}],
+    "tags": ["ui", "negative", "boundary"],
+    "script": null
+  }
+]

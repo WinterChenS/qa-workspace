@@ -1,0 +1,6 @@
+"use strict";
+const $=id=>document.getElementById(id),token=document.querySelector("meta[name=qa-token]").content;
+async function api(path,data){const r=await fetch(path,{headers:{"X-QA-Token":token,...(data?{"Content-Type":"application/json"}:{})},method:data?"POST":"GET",...(data?{body:JSON.stringify(data)}:{})});const v=await r.json();if(!r.ok)throw Error(v.error);return v}
+function node(tag,text){const a=document.createElement(tag);a.textContent=text;return a}
+async function refresh(){try{const rows=await api("/api/projects");$("list").replaceChildren();for(const p of rows){const card=node("article","");card.append(node("h2",p.name),node("p",p.path),node("small",p.id+" · "+(p.running?"服务运行中":p.exists?"未启动":"项目路径不存在")));const b=node("button",p.running?"打开项目":"启动项目看板");b.disabled=!p.exists;b.onclick=async()=>{b.disabled=true;$("notice").textContent="正在验证项目并打开看板…";try{const r=await api("/api/open",{id:p.id});location.assign(r.url)}catch(e){$("notice").textContent=e.message;b.disabled=false}};card.append(b);$("list").append(card)}if(!rows.length)$("list").append(node("p","尚未注册项目，请在项目目录运行 qa.py init。"))}catch(e){$("notice").textContent=e.message}}
+$("refresh").onclick=refresh;refresh();
