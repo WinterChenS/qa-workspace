@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0
+- Redesigned the project hub and testing dashboard with a consistent responsive design system, accessible controls, status metrics and collapsible live feed.
+- Added Simplified Chinese / English UI, localized statuses and timestamps, system/light/dark themes and persisted preferences. User-authored cases, evidence, logs and generated report artifacts remain original.
+- Added case selection counts, keyboard tab navigation, project search and browser UI regression tests.
+
 ## 2.4.0
 - Add native desktop adapter discovery, optional agent-desktop skill installation pathway, desktop script engine and dependency blockers.
 - Add explicit GitHub install/check/update helper with staging, managed-file hashes and backup.

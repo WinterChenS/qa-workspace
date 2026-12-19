@@ -1,4 +1,4 @@
-# QA Workspace v2.4 · 使用说明
+# QA Workspace v2.5 · 使用说明
 
 解压后将整个 qa-workspace 文件夹导入 Anvil 的 Skills（或复制到你的 Agent 所支持的 Skills 目录，确保 SKILL.md 在该文件夹根目录）。不要只复制 SKILL.md：页面、脚本、用例模板都是运行依赖。需要 Python 3.10+；本管理层无第三方依赖、无云服务。实际浏览器操作由当前 Agent 的 Ego Lite 等工具执行。
 
@@ -75,3 +75,8 @@ REAL-SESSION-ID 必须是宿主实际提供的会话标识；不存在时 bind-s
 ## v2.4 桌面测试与安装更新
 
 参见 README.md 与 references/desktop-testing.md。桌面用例标记 desktop，运行 desktop-check 区分 CLI/Skill 缺失或权限问题；用户允许后安装官方 agent-desktop。GUI 步骤截图门禁不变，复用 desktop Python 脚本时无需模型。
+
+
+## v2.5 界面与国际化
+
+测试看板和项目首页右上角可直接切换简体中文 / English，以及跟随系统 / 浅色 / 深色。实时当前进度始终可见，展开活动记录查看历史；筛选时显示用例数量和选中数。配置会保留在本地浏览器并在项目间跳转时传递。原始需求、任务日志和报告文件不自动翻译。

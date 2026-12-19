@@ -82,7 +82,7 @@ def copy_payload(src,dest,name):
     dest.mkdir()
     if name=="qa-workspace":
         # Never transfer repository metadata or user .qa data.
-        names=("SKILL.md","START.md","README.md","VERSION","LICENSE","CHANGELOG.md","scripts","references","assets","tests")
+        names=("SKILL.md","START.md","README.md","VERSION","LICENSE","CHANGELOG.md","scripts","references","assets","tests","docs")
     else:names=tuple(p.name for p in src.iterdir() if not p.name.startswith("."))
     for n in names:
         p=src/n

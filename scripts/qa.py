@@ -390,6 +390,9 @@ def serve(store,port,restricted=None,session_id=None):
             from urllib.parse import urlparse,parse_qs
             try:
                 self.valid(); u=urlparse(self.path); params=parse_qs(u.query)
+                if u.path in ("/i18n.js","/theme.css"):
+                    fname=u.path[1:];s=(BASE/"assets"/"shared"/fname).read_bytes()
+                    self.respond(200,s,("application/javascript" if fname.endswith(".js") else "text/css")+"; charset=utf-8");return
                 if u.path in ("/","/index.html","/app.js","/style.css"):
                     fname="index.html" if u.path in ("/","/index.html") else u.path[1:]
                     s=(BASE/"assets"/"dashboard"/fname).read_text(encoding="utf-8")

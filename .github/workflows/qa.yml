@@ -22,3 +22,32 @@ jobs:
         run: |
           export QA_REGISTRY_DIR="$(mktemp -d)"
           python -m unittest discover -s tests -v
+  browser-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Browser UI regression
+        run: |
+          export QA_REGISTRY_DIR="$(mktemp -d)"
+          export QA_SCREENSHOTS="$(mktemp -d)"
+          node tests/test_dashboard.cjs
+          cp "$QA_SCREENSHOTS"/*.png /tmp/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: qa-ui-previews
+          path: |
+            /tmp/dashboard-zh.png
+            /tmp/dashboard-en-dark.png
+            /tmp/dashboard-mobile.png
+            /tmp/hub-zh-dark.png

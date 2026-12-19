@@ -59,13 +59,18 @@ def serve_hub(port):
   def do_GET(self):
    try:
     self.valid()
-    if self.path in ("/","/hub.js","/hub.css"):
-     name={"/":"index.html","/hub.js":"hub.js","/hub.css":"hub.css"}[self.path]
+    from urllib.parse import urlparse
+    path=urlparse(self.path).path
+    if path in ("/i18n.js","/theme.css"):
+     name=path[1:];mime="application/javascript" if name.endswith(".js") else "text/css"
+     self.send((BASE/"assets/shared"/name).read_bytes(),ctype=mime+"; charset=utf-8");return
+    if path in ("/","/hub.js","/hub.css"):
+     name={"/":"index.html","/hub.js":"hub.js","/hub.css":"hub.css"}[path]
      mime={"index.html":"text/html","hub.js":"application/javascript","hub.css":"text/css"}[name]
      s=(BASE/"assets/hub"/name).read_text(encoding="utf-8").replace("__QA_TOKEN__",token)
      self.send(s.encode(),ctype=mime+"; charset=utf-8");return
     self.auth()
-    if self.path=="/api/projects":
+    if path=="/api/projects":
      rows=ws.list_projects()
      for p in rows:p["running"]=health(p)
      self.send(rows)

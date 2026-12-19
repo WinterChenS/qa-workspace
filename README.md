@@ -7,10 +7,23 @@ Codex, Claude Code, OpenCode and other Agent Skills-compatible hosts. It
 generates and tracks requirements, cases, risks, test cycles, test evidence,
 defects and reports; it delegates actual interactions to your installed tools.
 
+## Interface preview / 界面预览
+
+Screenshots from the browser regression fixture (synthetic data, not a real product test).
+
+![Simplified Chinese dashboard, light theme](docs/previews/dashboard-zh.png)
+
+<details><summary>English · Dark theme</summary>
+
+![English dashboard, dark theme](docs/previews/dashboard-en-dark.png)
+
+</details>
+
 ## Features
 
 - Project UUID and requirement/session isolation; independent revision and cycle history.
 - Real-time local dashboard (SSE), case generation and execution progress, risk and AC coverage.
+- Responsive project hub and test dashboard, Simplified Chinese / English, light/dark/system themes, accessible keyboard tabs, case selection and project search.
 - Browser (WebView/Ego Lite), native desktop (agent-desktop), API and existing project-native tests.
 - Script-first regression, verified script version/target/dependency tracking, bounded repair and human escalation.
 - Independently observed assertions and fresh screenshots for each UI step; JSON, Markdown and HTML reports.
@@ -63,6 +76,18 @@ reported backup to the original folder. Never replace an active source checkout
 or project data directory. Host-specific package managers may have their own
 update and registration workflow.
 
+## UI language and appearance / 界面语言与主题
+
+Use the language and appearance controls at the top right of either local page.
+The UI detects browser language and system color mode by default. Preferences
+are saved per local origin and passed when navigating to another project from
+the hub. Switching languages preserves the current case filters and selections.
+Generated requirement text, case content, raw execution logs and report files
+are not machine-translated.
+
+右上角可直接切换简体中文 / English 和浅色 / 深色 / 跟随系统，不刷新页面。
+需求、用例、原始日志和报告文件保留原文。
+
 ## Start testing
 
 Ask your agent:
@@ -110,8 +135,7 @@ Use a temporary QA_REGISTRY_DIR for isolated test runs. Tests include SQLite,
 scoped HTTP/SSE, evidence integrity, script dispatch, and simulated agent
 adapters. Real accessibility permissions, native app screenshots, Anvil/Pi host
 integration and target-specific scripts require verification on the real host.
-Do not treat fixture passes as product QA. The optional Playwright dashboard
-fixture requires Playwright and a browser.
+Do not treat fixture passes as product QA. The Playwright dashboard fixture requires Playwright and a Chromium browser and covers both locales, theme persistence, mobile width, evidence gates, SSE updates and project hub. Run it using `node tests/test_dashboard.cjs` after installing Playwright and its browser. CI runs this browser scenario separately.
 
 ## Project data and contribution
 

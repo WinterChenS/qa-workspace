@@ -1,21 +1,39 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="qa-token" content="__QA_TOKEN__"><title>Anvil | QA Workspace</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body>
-<header><div class="brand"><span class="logo">Q</span><div><strong>QA Workspace</strong><small>ANVIL · LOCAL TEST MANAGEMENT</small></div></div><span class="live" id="live">连接本地工作区</span></header>
-<div class="layout"><aside><div class="project-box"><strong id="project-name">项目</strong><small id="project-id"></small><select id="project-select" aria-label="切换项目"></select><button id="open-project">打开项目</button></div><div class="aside-head"><h2>需求</h2><button id="new-req">＋ 新需求</button></div><select id="requirement-select" aria-label="切换需求"></select><div class="aside-head"><h2>测试周期</h2><button id="new" class="accent">＋ 新周期</button></div><nav id="cycles"></nav><div class="note">项目数据物理隔离，选中需求仅显示该需求的进度、执行与报告。同项目可复用用例及脚本。</div></aside>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="qa-token" content="__QA_TOKEN__">
+  <title>QA Workspace</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><script src="/i18n.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body data-page="测试工作台">
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 16l5 5 11-12M6 6h15M6 6v20h20v-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>QA Workspace</strong><small data-i18n="本地测试工作台">本地测试工作台</small></div></div>
+  <div class="top-actions"><span class="live" id="live" role="status">连接本地工作区</span><span class="divider"></span><label class="control-label"><span aria-hidden="true">◎</span><select id="language" data-aria="语言" aria-label="语言"><option value="zh-CN">简体中文</option><option value="en">English</option></select></label><label class="control-label"><span aria-hidden="true">◐</span><select id="theme" data-aria="外观" aria-label="外观"><option value="system" data-i18n="跟随系统">跟随系统</option><option value="light" data-i18n="浅色">浅色</option><option value="dark" data-i18n="深色">深色</option></select></label></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-title"><span class="section-kicker" data-i18n="项目空间">项目空间</span></div>
+  <div class="project-box"><div class="project-avatar" aria-hidden="true">▦</div><div class="project-identity"><strong id="project-name">项目</strong><small id="project-id"></small></div><select id="project-select" data-aria="切换项目" aria-label="切换项目"></select><button id="open-project" class="quiet" data-i18n="打开项目">打开项目</button></div>
+  <div class="aside-head"><h2 data-i18n="需求">需求</h2><button id="new-req" class="icon-action" data-i18n="＋ 新需求">＋ 新需求</button></div>
+  <select id="requirement-select" data-aria="切换需求" aria-label="切换需求"></select>
+  <div class="aside-head"><h2 data-i18n="测试周期">测试周期</h2><button id="new" class="accent compact" data-i18n="＋ 新周期">＋ 新周期</button></div><nav id="cycles" data-aria="测试周期" aria-label="测试周期"></nav>
+  <div class="note"><span class="note-icon" aria-hidden="true">◇</span><span data-i18n="项目数据物理隔离，选中需求仅显示该需求的进度、执行与报告。同项目可复用用例及脚本。">项目数据物理隔离，选中需求仅显示该需求的进度、执行与报告。同项目可复用用例及脚本。</span></div>
+</aside>
 <main>
-<section class="panel live-panel"><div class="live-head"><div><h2>实时工作进度</h2><p id="current-work">等待 Agent 启动测试</p></div><span id="feed-mode">连接中</span></div><div id="live-feed"></div></section>
-<section id="empty"><h1>开始一个测试周期</h1><p>从需求创建周期，关联已有用例，或让 Agent 生成覆盖验收标准的新用例。</p></section>
-<section id="workspace" hidden>
-<div class="hero"><div><p class="eyebrow" id="cid"></p><h1 id="title"></h1><p id="meta"></p></div><div class="toolbar"><button id="fast" class="accent">⚡ 快速回归</button><button id="full">完整回归</button><button id="failed">重跑失败</button><button id="report">导出报告</button><button id="close">归档周期</button></div></div>
-<details class="requirement"><summary>需求与验收标准</summary><pre id="requirement"></pre></details>
-<div class="metrics" id="metrics"></div><div class="progress"><div id="progress"></div></div><div id="automation-summary" class="automation-summary"></div>
-<div class="tabs"><button class="selected" data-tab="entries">用例执行</button><button data-tab="plan">测试计划与覆盖</button><button data-tab="defects">缺陷</button><button data-tab="jobs">任务与报告</button><button data-tab="assets">脚本资产</button><button data-tab="history">运行历史</button></div>
-<section id="entries" class="panel"><div class="filters"><input id="search" placeholder="搜索用例、模块或验收标准"><select id="filter"><option value="">全部状态</option></select><button id="selected">运行选中</button><button id="include" class="accent">关联用例</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="select-all" aria-label="选择当前列表全部"></th><th>用例 / 标题</th><th>优先级</th><th>模块</th><th>状态</th><th>脚本</th><th>尝试</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section id="plan" class="panel" hidden><div id="planRows"></div></section><section id="defects" class="panel" hidden><div id="defectRows"></div></section>
-<section id="jobs" class="panel" hidden><div id="batchRows"></div><div id="jobRows"></div></section><section id="assets" class="panel" hidden><div id="assetRows"></div></section><section id="history" class="panel" hidden><div id="historyRows"></div></section>
-</section></main></div>
-<dialog id="dialog"><form id="form"><div class="modal-head"><h2 id="dialogTitle"></h2><button type="button" id="cancel" aria-label="关闭">×</button></div><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="modal-actions"><button type="button" id="cancel2">取消</button><button class="accent" id="save" type="submit">保存</button></div></form></dialog>
+  <section class="panel live-panel"><div class="live-head"><div class="live-indicator" aria-hidden="true"><span></span></div><div class="live-copy"><h2 data-i18n="实时工作进度">实时工作进度</h2><p id="current-work">等待 Agent 启动测试</p></div><span class="connection" id="feed-mode">连接中</span></div><details class="feed-details"><summary data-i18n="显示活动记录">显示活动记录</summary><div id="live-feed"></div></details></section>
+  <section id="empty" class="empty-start panel"><div class="empty-icon" aria-hidden="true">✓</div><span class="section-kicker" data-i18n="快速开始">快速开始</span><h1 data-i18n="开始一个测试周期">开始一个测试周期</h1><p data-i18n="从需求创建周期，关联已有用例，或让 Agent 生成覆盖验收标准的新用例。">从需求创建周期，关联已有用例，或让 Agent 生成覆盖验收标准的新用例。</p><button id="empty-new" class="accent" data-i18n="＋ 新周期">＋ 新周期</button></section>
+  <section id="workspace" hidden>
+    <div class="hero"><div class="hero-main"><p class="eyebrow" id="cid"></p><h1 id="title"></h1><p id="meta"></p></div><div class="toolbar"><button id="fast" class="accent" data-i18n="⚡ 快速回归">⚡ 快速回归</button><button id="full" data-i18n="完整回归">完整回归</button><button id="failed" data-i18n="重跑失败">重跑失败</button><button id="report" data-i18n="导出报告">导出报告</button><button id="close" class="quiet" data-i18n="归档周期">归档周期</button></div></div>
+    <details class="requirement"><summary data-i18n="需求与验收标准">需求与验收标准</summary><pre id="requirement"></pre></details>
+    <section class="overview"><div class="overview-head"><h2 data-i18n="周期概览">周期概览</h2><div class="completion"><small data-i18n="执行完成度">执行完成度</small><strong id="completion">0%</strong></div></div>
+      <div class="metrics" id="metrics"></div><div class="progress-line"><span id="completion-detail"></span><div class="progress" id="progress-track" role="progressbar" data-aria="执行完成度" aria-label="执行完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div></div><div id="automation-summary" class="automation-summary"></div>
+    </section>
+    <div class="tabs" role="tablist" data-aria="工作区" aria-label="工作区"><button role="tab" aria-controls="entries" aria-selected="true" class="selected" data-tab="entries" data-i18n="用例执行">用例执行</button><button role="tab" aria-controls="plan" aria-selected="false" data-tab="plan" data-i18n="测试计划与覆盖">测试计划与覆盖</button><button role="tab" aria-controls="defects" aria-selected="false" data-tab="defects" data-i18n="缺陷">缺陷</button><button role="tab" aria-controls="jobs" aria-selected="false" data-tab="jobs" data-i18n="任务与报告">任务与报告</button><button role="tab" aria-controls="assets" aria-selected="false" data-tab="assets" data-i18n="脚本资产">脚本资产</button><button role="tab" aria-controls="history" aria-selected="false" data-tab="history" data-i18n="运行历史">运行历史</button></div>
+    <section id="entries" class="panel" role="tabpanel"><div class="filters"><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" data-placeholder="搜索用例、模块或验收标准" data-aria="搜索用例、模块或验收标准" placeholder="搜索用例、模块或验收标准"></div><select id="filter" data-aria="状态"><option value="" data-i18n="全部状态">全部状态</option></select><div class="filter-actions"><button id="selected" data-i18n="运行选中">运行选中</button><button id="include" class="accent" data-i18n="关联用例">关联用例</button></div></div><div id="filter-info" class="filter-info"></div><div class="table-wrap" tabindex="0"><table><thead><tr><th><input type="checkbox" id="select-all" data-aria="选择当前列表全部" aria-label="选择当前列表全部"></th><th data-i18n="用例 / 标题">用例 / 标题</th><th data-i18n="优先级">优先级</th><th data-i18n="模块">模块</th><th data-i18n="状态">状态</th><th data-i18n="脚本">脚本</th><th data-i18n="尝试">尝试</th><th data-i18n="操作">操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section id="plan" class="panel" role="tabpanel" hidden><div id="planRows"></div></section><section id="defects" class="panel" role="tabpanel" hidden><div id="defectRows"></div></section><section id="jobs" class="panel" role="tabpanel" hidden><div id="batchRows"></div><div id="jobRows"></div></section><section id="assets" class="panel" role="tabpanel" hidden><div id="assetRows"></div></section><section id="history" class="panel" role="tabpanel" hidden><div id="historyRows"></div></section>
+  </section>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form id="form"><div class="modal-head"><h2 id="dialogTitle"></h2><button type="button" id="cancel" data-aria="关闭" aria-label="关闭" class="quiet">×</button></div><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="modal-actions"><button type="button" id="cancel2" data-i18n="取消">取消</button><button class="accent" id="save" type="submit" data-i18n="保存">保存</button></div></form></dialog>
 <div id="toast" role="status"></div>
-</body></html>
+</body>
+</html>
